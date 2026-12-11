@@ -54,6 +54,11 @@ img{
   font-family:'Cormorant Garamond',serif;
 }
 
+.logo{
+  color:inherit;
+  text-decoration:none;
+}
+
 .logo span{
   color:var(--gold);
   letter-spacing:8px;
@@ -199,6 +204,18 @@ nav a:hover,
   min-height:420px;
 }
 
+.landscape-card{
+  display:block;
+  color:inherit;
+  text-decoration:none;
+  cursor:pointer;
+}
+
+.landscape-card:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:4px;
+}
+
 .tall{
   min-height:520px;
 }
@@ -234,6 +251,113 @@ nav a:hover,
 
 .card-content p{
   color:var(--muted);
+}
+
+.landscape-page-hero{
+  min-height:72vh;
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  padding:180px 7% 72px;
+  overflow:hidden;
+  background:#10100f;
+}
+
+.landscape-page-hero > img{
+  position:absolute;
+  inset:0;
+  height:100%;
+  object-fit:cover;
+  object-position:center 55%;
+}
+
+.landscape-page-hero::after{
+  position:absolute;
+  inset:0;
+  content:"";
+  background:linear-gradient(90deg,rgba(0,0,0,0.78),rgba(0,0,0,0.12)),linear-gradient(0deg,rgba(0,0,0,0.45),transparent 65%);
+}
+
+.landscape-page-heading{
+  position:relative;
+  z-index:1;
+  max-width:720px;
+}
+
+.landscape-page-heading h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(4rem,10vw,8rem);
+  font-weight:500;
+  line-height:0.95;
+}
+
+.landscape-page-heading p:last-child{
+  max-width:520px;
+  margin-top:22px;
+  color:#e1e1e1;
+  line-height:1.8;
+}
+
+.landscape-back-link{
+  position:absolute;
+  right:7%;
+  bottom:78px;
+  z-index:1;
+  color:var(--text);
+  text-decoration:none;
+  letter-spacing:2px;
+  font-size:12px;
+  transition:color 0.3s ease;
+}
+
+.landscape-back-link:hover{
+  color:var(--gold);
+}
+
+.landscape-photos{
+  padding-top:100px;
+}
+
+.landscape-photos .section-heading{
+  align-items:flex-end;
+}
+
+.landscape-photos .section-heading h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:4rem;
+  font-weight:500;
+}
+
+.landscape-photo-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:32px 24px;
+}
+
+.landscape-photo-grid figure{
+  min-width:0;
+}
+
+.landscape-photo-grid img{
+  width:100%;
+  aspect-ratio:4 / 3;
+  object-fit:cover;
+  border-radius:12px;
+  transition:transform 0.6s ease;
+}
+
+.landscape-photo-grid figure{
+  overflow:hidden;
+}
+
+.landscape-photo-grid figure:hover img{
+  transform:scale(1.025);
+}
+
+.landscape-photo-grid figcaption{
+  padding-top:14px;
+  color:var(--muted);
+  font-size:14px;
 }
 
 .film-banner{
@@ -466,6 +590,24 @@ nav a:hover,
   .gear-grid,
   .social-gallery{
     grid-template-columns:1fr;
+  }
+
+  .landscape-photo-grid{
+    grid-template-columns:1fr;
+  }
+
+  .landscape-page-hero{
+    min-height:78vh;
+    padding:150px 24px 110px;
+  }
+
+  .landscape-back-link{
+    right:24px;
+    bottom:48px;
+  }
+
+  .landscape-photos .section-heading h2{
+    font-size:3rem;
   }
 
   .footer{
